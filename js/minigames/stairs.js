@@ -1,3 +1,4 @@
+import { readRecord, saveRecord } from "../records.js";
 import { drawScene, sceneWidth } from "./stairs-art.js";
 import { advanceFog, createRun, maxDistance, takeStep } from "./stairs-rules.js";
 
@@ -33,25 +34,6 @@ const markup = `
   </section>
 `;
 
-function readRecord() {
-  try {
-    const value = Number(localStorage.getItem(recordKey));
-    return Number.isSafeInteger(value) && value >= 0 ? value : 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveRecord(score) {
-  try {
-    if (score > readRecord()) {
-      localStorage.setItem(recordKey, String(score));
-    }
-  } catch {
-    return;
-  }
-}
-
 function mount(container) {
   container.innerHTML = markup;
   const stage = container.querySelector(".stairs-stage");
@@ -80,7 +62,7 @@ function mount(container) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let run = createRun();
-  let record = readRecord();
+  let record = readRecord(recordKey);
   let facing = 1;
   let movement;
   let frameId = 0;
@@ -128,7 +110,7 @@ function mount(container) {
   function finish() {
     cancelAnimationFrame(frameId);
     frameId = 0;
-    saveRecord(record);
+    saveRecord(recordKey, record);
     message.textContent = run.reason === "fog" ? "안개에 따라잡혔습니다." : "발을 헛디뎠습니다.";
     detail.textContent = `${run.score}칸을 올랐습니다.`;
     status.textContent = `${message.textContent} ${detail.textContent}`;
@@ -198,7 +180,7 @@ function mount(container) {
 
   function syncVisibility() {
     if (document.hidden) {
-      saveRecord(record);
+      saveRecord(recordKey, record);
       cancelAnimationFrame(frameId);
       frameId = 0;
     } else if (run.phase === "playing" && !frameId) {
@@ -228,7 +210,7 @@ function mount(container) {
   }, options);
 
   document.addEventListener("visibilitychange", syncVisibility, options);
-  window.addEventListener("pagehide", () => saveRecord(record), options);
+  window.addEventListener("pagehide", () => saveRecord(recordKey, record), options);
 
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
@@ -241,7 +223,7 @@ function mount(container) {
     events.abort();
     observer.disconnect();
     cancelAnimationFrame(frameId);
-    saveRecord(record);
+    saveRecord(recordKey, record);
   };
 }
 

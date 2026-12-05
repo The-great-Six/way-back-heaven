@@ -1,0 +1,244 @@
+.barracks {
+  --barracks-bg: #192b25;
+  --barracks-line: #587063;
+  --barracks-text: #f5ecd5;
+  --barracks-muted: #c7d3bc;
+  --barracks-accent: #f7cd67;
+  --barracks-inset: clamp(0.375rem, 4cqi, 1rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-width: 0;
+  background: var(--barracks-bg);
+  color: var(--barracks-text);
+}
+
+.barracks-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.375rem var(--barracks-inset);
+  border-bottom: 1px solid var(--barracks-line);
+  color: var(--barracks-muted);
+  font-size: clamp(0.6875rem, 3.3cqi, 0.8125rem);
+  font-weight: 700;
+}
+
+.barracks-hud > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+
+.barracks-hud strong {
+  color: var(--barracks-text);
+  font: 800 clamp(1rem, 6cqi, 1.5rem) / 1.2 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.barracks-stage {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: var(--barracks-inset);
+  background:
+    repeating-linear-gradient(90deg, #17251e30 0 1px, transparent 1px 12.5%),
+    linear-gradient(#31473a 0 55%, #283b30 55% 56%, #23352c 56%);
+}
+
+.barracks-count {
+  margin: 0;
+  color: var(--barracks-muted);
+  font-size: clamp(0.75rem, 4cqi, 0.9375rem);
+  font-weight: 800;
+}
+
+.barracks-opponents {
+  --seat-gap: clamp(0.25rem, 2cqi, 0.625rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: var(--seat-gap);
+  align-self: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barracks-seat {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  flex: 0 0 calc((100% - 2 * var(--seat-gap)) / 3);
+  gap: 0.125rem;
+  min-height: clamp(3rem, 24cqi, 6rem);
+  padding: 0.125rem 0.0625rem;
+  border: 1px solid #91a387;
+  background: #324b3e;
+  box-shadow: 2px 2px #16251f;
+  font-size: clamp(0.6875rem, 3.5cqi, 0.875rem);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.barracks-seat-name {
+  color: var(--barracks-muted);
+}
+
+.barracks-seat-result {
+  font-weight: 800;
+}
+
+.barracks-seat[data-eliminated="true"],
+.barracks[data-phase="finished"] .barracks-player {
+  border-color: #cf9785;
+  background: #4f3932;
+  color: #ffe0cc;
+}
+
+.barracks-player {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 60%;
+  padding: 0.2rem 0.375rem;
+  border: 1px solid #b0985f;
+  background: #29382e;
+  color: var(--barracks-accent);
+  font-size: clamp(0.6875rem, 3.5cqi, 0.875rem);
+}
+
+.barracks-hand {
+  display: block;
+  width: clamp(0.9375rem, 7cqi, 1.875rem);
+  aspect-ratio: 1;
+  background: currentColor;
+}
+
+.barracks-hand[data-hand=""] {
+  border: 1px dashed currentColor;
+  background: none;
+  opacity: 0.65;
+}
+
+.barracks-hand[data-hand="scissors"] {
+  clip-path: polygon(21% 5%, 36% 5%, 36% 16%, 45% 16%, 45% 40%, 55% 40%, 55% 16%, 64% 16%, 64% 5%, 79% 5%, 79% 43%, 72% 43%, 72% 55%, 87% 55%, 87% 78%, 78% 78%, 78% 94%, 28% 94%, 28% 83%, 18% 83%, 18% 62%, 28% 62%, 28% 44%, 21% 44%);
+}
+
+.barracks-hand[data-hand="rock"] {
+  clip-path: polygon(23% 24%, 72% 24%, 72% 31%, 84% 31%, 84% 43%, 93% 43%, 93% 68%, 86% 68%, 86% 82%, 73% 82%, 73% 90%, 27% 90%, 27% 81%, 15% 81%, 15% 66%, 7% 66%, 7% 42%, 23% 42%);
+}
+
+.barracks-hand[data-hand="paper"] {
+  clip-path: polygon(18% 39%, 27% 39%, 27% 13%, 39% 13%, 39% 32%, 44% 32%, 44% 4%, 56% 4%, 56% 32%, 61% 32%, 61% 10%, 73% 10%, 73% 38%, 78% 38%, 78% 21%, 90% 21%, 90% 72%, 79% 72%, 79% 94%, 36% 94%, 36% 82%, 25% 82%, 25% 69%, 13% 69%, 13% 55%, 6% 55%, 6% 42%, 18% 42%);
+}
+
+.barracks-status {
+  display: grid;
+  align-content: center;
+  min-height: 2.5em;
+  margin: 0;
+  padding: 0.25rem var(--barracks-inset);
+  border-block: 1px solid var(--barracks-line);
+  color: var(--barracks-text);
+  font-size: clamp(0.75rem, 4cqi, 0.9375rem);
+  font-weight: 750;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.barracks-actions {
+  display: grid;
+  padding: 0.375rem var(--barracks-inset) 0.5rem;
+}
+
+.barracks-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.barracks-choices button,
+.barracks-retry {
+  min-height: clamp(2.625rem, 15cqi, 3.625rem);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.barracks-choices button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.125rem, 1.5cqi, 0.375rem);
+  padding: 0.125rem;
+  border: 1px solid #839878;
+  background: #395346;
+  color: var(--barracks-text);
+  font: inherit;
+  font-size: clamp(0.75rem, 4.2cqi, 1rem);
+  font-weight: 850;
+}
+
+.barracks-choices kbd {
+  position: absolute;
+  top: 0.125rem;
+  right: 0.2rem;
+  color: #d0dbc2;
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+
+@container (width < 15rem) {
+  #game:has(.barracks) > .screen-header .back-link {
+    min-height: 1.75rem;
+  }
+
+  .barracks-hud {
+    padding-block: 0.25rem;
+  }
+
+  .barracks-stage {
+    gap: 0.1875rem;
+    padding-block: 0.25rem;
+  }
+
+  .barracks-seat {
+    gap: 0;
+    min-height: 2.875rem;
+    padding-block: 0.0625rem;
+  }
+
+  .barracks-actions {
+    padding-block: 0.25rem 0.375rem;
+  }
+
+  .barracks-choices kbd {
+    display: none;
+  }
+}
+
+.barracks-choices button[aria-disabled="true"] {
+  border-color: var(--barracks-line);
+  background: #283e34;
+  cursor: default;
+}
+
+.barracks-choices button[aria-disabled="false"]:is(:hover, :active),
+.barracks-retry {
+  justify-content: center;
+  background: var(--barracks-accent);
+  color: var(--ink);
+}
+
+.barracks-choices button[aria-disabled="false"]:is(:hover, :active) kbd {
+  color: var(--ink);
+}
+
+.barracks button:focus-visible {
+  outline: 2px solid #fff2bd;
+  outline-offset: 2px;
+}
