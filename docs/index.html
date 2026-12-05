@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#192823">
+    <title>전역하는 게임</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./minigames/stairs.css">
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <main class="cabinet">
+      <section class="screen title-screen" id="home" aria-labelledby="title-heading">
+        <div class="title-copy">
+          <p class="eyebrow">미니게임 모음</p>
+          <h1 id="title-heading" tabindex="-1">전역하는<br>게임</h1>
+          <a class="button primary" href="#minigames">미니게임 보기 <span aria-hidden="true">→</span></a>
+          <noscript><p>화면을 전환하려면 JavaScript를 켜 주세요.</p></noscript>
+        </div>
+        <div class="title-art" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="cloud cloud-left"></span>
+          <span class="cloud cloud-right"></span>
+          <span class="ridge ridge-distant"></span>
+          <span class="ridge ridge-near"></span>
+          <span class="path"></span>
+          <span class="gate"></span>
+          <span class="door"></span>
+        </div>
+      </section>
+
+      <section class="screen inner-screen" id="minigames" aria-labelledby="minigames-heading" hidden>
+        <header class="screen-header">
+          <a class="back-link" href="#home"><span aria-hidden="true">←</span> 제목 화면</a>
+          <h1 id="minigames-heading" tabindex="-1">미니게임</h1>
+        </header>
+        <div class="empty-state" id="empty-minigames">
+          <span class="empty-icon" aria-hidden="true"></span>
+          <p>등록된 미니게임이 없습니다.</p>
+        </div>
+        <ul class="game-list" id="game-list" hidden></ul>
+      </section>
+
+      <section class="screen inner-screen" id="game" aria-labelledby="game-heading" hidden>
+        <header class="screen-header">
+          <a class="back-link" href="#minigames"><span aria-hidden="true">←</span> 미니게임 목록</a>
+          <h1 id="game-heading" tabindex="-1"></h1>
+        </header>
+        <div id="game-content"></div>
+      </section>
+    </main>
+  </body>
+</html>
