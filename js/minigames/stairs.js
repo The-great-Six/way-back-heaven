@@ -3,7 +3,7 @@ import { advanceFog, createRun, maxDistance, takeStep } from "./stairs-rules.js"
 
 const recordKey = "way-back-heaven:stairs:record";
 const directionKeys = { ArrowLeft: -1, ArrowRight: 1 };
-const spriteURL = new URL("../assets/stairs-climber.png", import.meta.url);
+const spriteURL = new URL("../../assets/stairs-climber.png", import.meta.url);
 
 const markup = `
   <section class="stairs" aria-label="전역 계단 플레이">

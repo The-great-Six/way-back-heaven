@@ -11,16 +11,16 @@
 저장소 루트에서 다음 명령을 실행한 뒤 [로컬 게임 화면](http://127.0.0.1:8000/)을 엽니다.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 ## GitHub Pages에서 게시
 
-저장소의 `Settings → Pages`에서 게시 방식을 `Deploy from a branch`로 선택합니다. 브랜치는 `main`, 폴더는 `/docs`로 지정합니다. [GitHub Pages 게시 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch)
+저장소의 `Settings → Pages`에서 게시 방식을 `Deploy from a branch`로 선택합니다. 브랜치는 `main`, 폴더는 `/(root)`로 지정합니다. [GitHub Pages 게시 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch)
 
 ## 미니게임 추가
 
-게임을 정하면 `docs/minigames.js`의 `minigames` 배열에 다음 속성을 가진 항목을 추가합니다.
+게임을 정하면 `js/minigames.js`의 `minigames` 배열에 다음 속성을 가진 항목을 추가합니다.
 
 | 속성 | 역할 |
 | --- | --- |
